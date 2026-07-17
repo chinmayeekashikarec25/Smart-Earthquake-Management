@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<h2 class="text-center py-3">
+<i class="fa-solid fa-house-crack"></i><br>
+DRMS
+</h2>
+
+<hr>
+
+<a href="#dashboard">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+<a href="#volunteers">
+<i class="fa-solid fa-user-group"></i>
+Volunteers
+</a>
+
+<a href="#helpers">
+<i class="fa-solid fa-hand-holding-heart"></i>
+Local Helpers
+</a>
+
+<a href="#victims">
+<i class="fa-solid fa-hospital-user"></i>
+Victims
+</a>
+
+<a href="#companies">
+<i class="fa-solid fa-building"></i>
+Companies
+</a>
+
+<a href="#funds">
+<i class="fa-solid fa-indian-rupee-sign"></i>
+Funds
+</a>
+
+<a href="#reports">
+<i class="fa-solid fa-file-lines"></i>
+Reports
+</a>
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard">
+
+<h2>
+
+Welcome Administrator
+
+</h2>
+
+<p class="text-muted">
+
+Monitor all disaster management activities from one dashboard.
+
+</p>
+
+<div class="row mt-4">
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Total Volunteers</h6>
+
+<h2>128</h2>
+
+<i class="fa-solid fa-user-group fa-2x"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>People Saved</h6>
+
+<h2>965</h2>
+
+<i class="fa-solid fa-heart fa-2x"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Local Helpers</h6>
+
+<h2>87</h2>
+
+<i class="fa-solid fa-handshake-angle fa-2x"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Companies</h6>
+
+<h2>18</h2>
+
+<i class="fa-solid fa-building fa-2x"></i>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Second Row -->
+
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Total Donation</h6>
+
+<h2>₹45,00,000</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Funds Used</h6>
+
+<h2>₹29,50,000</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6>Pending Victims</h6>
+
+<h2>32</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Charts -->
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="card shadow p-4">
+
+<h4>
+
+Monthly Rescue Statistics
+
+</h4>
+
+<canvas id="barChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow p-4">
+
+<h4>
+
+Fund Utilization
+
+</h4>
+
+<canvas id="pieChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= VOLUNTEERS ================= -->
+<section id="volunteers" class="mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="mb-4">
+Volunteer Management
+</h2>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Volunteer Name</label>
+<input type="text" id="vName" class="form-control" placeholder="Enter Name">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Volunteer ID</label>
+<input type="text" id="vID" class="form-control" placeholder="V001">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">People Rescued</label>
+<input type="number" id="saved" class="form-control" value="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Food Kits Distributed</label>
+<input type="number" id="food" class="form-control" value="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Medical Help Given</label>
+<input type="number" id="medical" class="form-control" value="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Hours Worked</label>
+<input type="number" id="hours" class="form-control" value="0">
+</div>
+
+<div class="col-md-12 mt-3">
+
+<button onclick="addVolunteer()" class="btn btn-primary">
+<i class="fa-solid fa-plus"></i>
+Add Volunteer
+</button>
+
+</div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">
+Volunteer Records
+</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Name</th>
+<th>ID</th>
+<th>Saved</th>
+<th>Food</th>
+<th>Medical</th>
+<th>Hours</th>
+<th>Reward Points</th>
+
+</tr>
+
+</thead>
+
+<tbody id="volunteerTable">
+
+<tr>
+
+<td>Rahul</td>
+<td>V001</td>
+<td>15</td>
+<td>50</td>
+<td>8</td>
+<td>24</td>
+<td>1110</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= LOCAL HELPERS ================= -->
+<section id="helpers" class="mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="mb-4">
+Local Helper Management
+</h2>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Helper Name</label>
+<input type="text" id="helperName" class="form-control" placeholder="Enter Name">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Phone Number</label>
+<input type="text" id="helperPhone" class="form-control" placeholder="9876543210">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Village / Area</label>
+<input type="text" id="helperVillage" class="form-control" placeholder="Village Name">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Work Done</label>
+<select class="form-select" id="helperWork">
+
+<option>Debris Removal</option>
+<option>Food Distribution</option>
+<option>Transport Victims</option>
+<option>Medical Assistance</option>
+<option>Shelter Arrangement</option>
+
+</select>
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">People Helped</label>
+<input type="number" id="peopleHelped" class="form-control" value="0">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Hours Worked</label>
+<input type="number" id="helperHours" class="form-control" value="0">
+</div>
+
+<div class="col-md-12 mb-3">
+<label class="form-label">Remarks</label>
+<textarea class="form-control" id="remarks"></textarea>
+</div>
+
+<div class="col-md-12">
+
+<button onclick="addHelper()" class="btn btn-success">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Local Helper
+
+</button>
+
+</div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">
+Local Helper Records
+</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Helper ID</th>
+<th>Name</th>
+<th>Village</th>
+<th>Work Done</th>
+<th>People Helped</th>
+<th>Hours</th>
+
+</tr>
+
+</thead>
+
+<tbody id="helperTable">
+
+<tr>
+
+<td>LH001</td>
+<td>Ramesh</td>
+<td>Shivapur</td>
+<td>Debris Removal</td>
+<td>12</td>
+<td>9</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= VICTIMS ================= -->
+<section id="victims" class="mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Victim Rescue & Status Tracker</h2>
+        
+        <!-- Victim Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-danger-subtle p-3 text-center border-0">
+                    <h6 class="text-danger fw-bold">Critical / Trapped</h6>
+                    <h3 class="text-danger">12</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning-subtle p-3 text-center border-0">
+                    <h6 class="text-warning-emphasis fw-bold">Assigned to Rescuers</h6>
+                    <h3 class="text-warning-emphasis">15</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success-subtle p-3 text-center border-0">
+                    <h6 class="text-success fw-bold">Safely Rescued</h6>
+                    <h3 class="text-success">245</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info-subtle p-3 text-center border-0">
+                    <h6 class="text-info-emphasis fw-bold">Hospitalized</h6>
+                    <h3 class="text-info-emphasis">32</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Victim Form -->
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Victim Name</label>
+                <input type="text" id="victimName" class="form-control" placeholder="Enter Name or 'Unknown'">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Location / Area</label>
+                <input type="text" id="victimLocation" class="form-control" placeholder="e.g. Sector 4, Block B">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Severity Level</label>
+                <select class="form-select" id="victimSeverity">
+                    <option>High (Immediate Rescue Required)</option>
+                    <option>Medium (Injured, Needs Assistance)</option>
+                    <option>Low (Safe, Needs Supplies)</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Current Status</label>
+                <select class="form-select" id="victimStatus">
+                    <option>Trapped</option>
+                    <option>Assigned</option>
+                    <option>Rescued</option>
+                    <option>Hospitalized</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Contact / Reporter Phone</label>
+                <input type="text" id="victimPhone" class="form-control" placeholder="9876543210">
+            </div>
+            <div class="col-md-12 mt-3">
+                <button onclick="addVictim()" class="btn btn-danger">
+                    <i class="fa-solid fa-plus"></i> Add Victim Case
+                </button>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="mt-4">Active Victim Records</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Victim ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Reporter Contact</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="victimTable">
+                    <tr id="row-VIC001">
+                        <td>VIC001</td>
+                        <td>Aarav Sharma</td>
+                        <td>Building C, Floor 3</td>
+                        <td><span class="badge bg-danger">High</span></td>
+                        <td class="status-cell"><span class="badge bg-warning text-dark">Assigned</span></td>
+                        <td>9812345678</td>
+                        <td class="action-cell"><button class="btn btn-sm btn-outline-success" onclick="markRescued('VIC001')">Mark Rescued</button></td>
+                    </tr>
+                    <tr id="row-VIC002">
+                        <td>VIC002</td>
+                        <td>Priya Patel</td>
+                        <td>Metro Station Gate 2</td>
+                        <td><span class="badge bg-warning text-dark">Medium</span></td>
+                        <td class="status-cell"><span class="badge bg-success">Rescued</span></td>
+                        <td>9876543210</td>
+                        <td class="action-cell"><span class="text-success">✔ Rescued</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ================= COMPANIES ================= -->
+<section id="companies" class="mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Corporate Sponsors (CSR Partnerships)</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Company Name</label>
+                <input type="text" id="companyName" class="form-control" placeholder="Enter Company Name">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Total Donation (INR)</label>
+                <input type="number" id="donation" class="form-control" placeholder="e.g. 500000">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Support Purpose</label>
+                <select class="form-select" id="purpose">
+                    <option>Food Distribution & Kits</option>
+                    <option>Medical Supplies & Equipment</option>
+                    <option>Temporary Shelter Setup</option>
+                    <option>Rescue Logistics & Transport</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Used Amount (INR)</label>
+                <input type="number" id="usedAmount" class="form-control" placeholder="e.g. 200000">
+            </div>
+            <div class="col-md-12 mb-3">
+                <label class="form-label">Corporate Remarks / CSR Details</label>
+                <textarea class="form-control" id="companyRemarks" placeholder="Any additional remarks..."></textarea>
+            </div>
+            <div class="col-md-12 mt-2">
+                <button onclick="addCompany()" class="btn btn-warning text-dark fw-bold">
+                    <i class="fa-solid fa-plus"></i> Register CSR Donation
+                </button>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="mt-4">CSR Partnership Records</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Total Donation</th>
+                        <th>Purpose</th>
+                        <th>Funds Used</th>
+                        <th>Remaining Funds</th>
+                    </tr>
+                </thead>
+                <tbody id="companyTable">
+                    <tr>
+                        <td>Tata Steel CSR</td>
+                        <td>₹15,00,000</td>
+                        <td>Temporary Shelter Setup</td>
+                        <td>₹10,00,000</td>
+                        <td>₹5,00,000</td>
+                    </tr>
+                    <tr>
+                        <td>Infosys Foundation</td>
+                        <td>₹20,00,000</td>
+                        <td>Food Distribution & Kits</td>
+                        <td>₹12,50,000</td>
+                        <td>₹7,50,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FUNDS ================= -->
+<section id="funds" class="mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Disaster Fund Utilization</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 bg-light border-0 shadow-sm text-center">
+                    <h6 class="text-muted">Total CSR Receipts</h6>
+                    <h3 class="text-success">₹45,00,000</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 bg-light border-0 shadow-sm text-center">
+                    <h6 class="text-muted">Total Disbursed</h6>
+                    <h3 class="text-primary">₹29,50,000</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 bg-light border-0 shadow-sm text-center">
+                    <h6 class="text-muted">Available Reserve</h6>
+                    <h3 class="text-warning">₹15,50,000</h3>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-3">Budget Utilization Categories</h4>
+        
+        <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Food & Water Distribution (Target: ₹15L)</span>
+                <span class="fw-bold">75% Used (₹11,25,000)</span>
+            </div>
+            <div class="progress" style="height: 15px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Medical Aid & Mobile Clinics (Target: ₹12L)</span>
+                <span class="fw-bold">80% Used (₹9,60,000)</span>
+            </div>
+            <div class="progress" style="height: 15px;">
+                <div class="progress-bar bg-info text-dark" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Temporary Shelter Construction (Target: ₹10L)</span>
+                <span class="fw-bold">50% Used (₹5,00,000)</span>
+            </div>
+            <div class="progress" style="height: 15px;">
+                <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Volunteer Transport & Logistics (Target: ₹8L)</span>
+                <span class="fw-bold">45% Used (₹3,65,000)</span>
+            </div>
+            <div class="progress" style="height: 15px;">
+                <div class="progress-bar bg-danger" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="mt-4">Recent Allocations Log</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Date</th>
+                        <th>Reference ID</th>
+                        <th>Disbursement Purpose</th>
+                        <th>Receiving NGO/Team</th>
+                        <th>Amount</th>
+                        <th>Approval Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>14-Jul-2026</td>
+                        <td>TXN-998812</td>
+                        <td>Procurement of 500 dry ration kits</td>
+                        <td>Red Cross Relief Team</td>
+                        <td>₹2,50,000</td>
+                        <td><span class="badge bg-success">Approved</span></td>
+                    </tr>
+                    <tr>
+                        <td>12-Jul-2026</td>
+                        <td>TXN-998745</td>
+                        <td>Oxygen cylinders & medical tents</td>
+                        <td>City Emergency Medics</td>
+                        <td>₹4,80,000</td>
+                        <td><span class="badge bg-success">Approved</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REPORTS ================= -->
+<section id="reports" class="mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Disaster Analytics & Export Center</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card p-3 border shadow-sm text-center">
+                    <h5>Generate Consolidated PDF Report</h5>
+                    <p class="text-muted">Includes current volunteer charts, CSR funding usage, and active rescue case summaries.</p>
+                    <button class="btn btn-danger" onclick="generateMockReport('PDF')">
+                        <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card p-3 border shadow-sm text-center">
+                    <h5>Export Raw Activity Log (CSV)</h5>
+                    <p class="text-muted">Includes details on registered helper hours, victim logs, and company donations.</p>
+                    <button class="btn btn-success" onclick="generateMockReport('CSV')">
+                        <i class="fa-solid fa-file-csv"></i> Download CSV Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-3">Recent System Events</h4>
+        <div class="card bg-light p-3 border-0">
+            <code style="display:block; max-height: 200px; overflow-y: auto;">
+                [2026-07-16 18:30:12] - SUCCESS: Admin Logged In.<br>
+                [2026-07-16 18:44:05] - INFO: Volunteer Rahul added. Reward Points allocated.<br>
+                [2026-07-16 19:02:11] - INFO: Tata Steel CSR added. Fund balance updated.<br>
+                [2026-07-16 19:15:30] - WARNING: High severity victim reported in Block B.<br>
+                [2026-07-16 19:20:44] - SUCCESS: Volunteer shifted 3 victims to hospital.
+            </code>
+        </div>
+    </div>
+</section>
+
+</div>
+
+</div>
+
+<script>
+
+const bar=document.getElementById('barChart');
+
+new Chart(bar,{
+
+type:'bar',
+
+data:{
+
+labels:['Jan','Feb','Mar','Apr','May','Jun'],
+
+datasets:[{
+
+label:'People Rescued',
+
+data:[80,120,140,210,180,235],
+
+backgroundColor:'#1565C0'
+
+}]
+
+}
+
+});
+
+const pie=document.getElementById('pieChart');
+
+new Chart(pie,{
+
+type:'pie',
+
+data:{
+
+labels:['Food','Medicine','Shelter','Transport'],
+
+datasets:[{
+
+data:[35,30,20,15],
+
+backgroundColor:[
+
+'#0B3C5D',
+
+'#1976D2',
+
+'#4CAF50',
+
+'#FFC107'
+
+]
+
+}]
+
+}
+
+});
+
+</script>
+
+<script>
+
+function addVolunteer(){
+    let name = document.getElementById("vName").value.trim();
+    let id = document.getElementById("vID").value.trim();
+    let saved = parseInt(document.getElementById("saved").value) || 0;
+    let food = parseInt(document.getElementById("food").value) || 0;
+    let medical = parseInt(document.getElementById("medical").value) || 0;
+    let hours = parseInt(document.getElementById("hours").value) || 0;
+
+    if (!name || !id) {
+        alert("Please enter Volunteer Name and ID!");
+        return;
+    }
+
+    // Reward Calculation
+    let reward = (saved * 50) + (food * 5) + (medical * 20) + (hours * 2);
+
+    let table = document.getElementById("volunteerTable");
+
+    table.innerHTML += `
+        <tr>
+            <td>${name}</td>
+            <td>${id}</td>
+            <td>${saved}</td>
+            <td>${food}</td>
+            <td>${medical}</td>
+            <td>${hours}</td>
+            <td>${reward}</td>
+        </tr>
+    `;
+
+    // Clear Form
+    document.getElementById("vName").value = "";
+    document.getElementById("vID").value = "";
+    document.getElementById("saved").value = 0;
+    document.getElementById("food").value = 0;
+    document.getElementById("medical").value = 0;
+    document.getElementById("hours").value = 0;
+}
+
+function addHelper() {
+    let name = document.getElementById("helperName").value.trim();
+    let phone = document.getElementById("helperPhone").value.trim();
+    let village = document.getElementById("helperVillage").value.trim();
+    let work = document.getElementById("helperWork").value;
+    let helped = parseInt(document.getElementById("peopleHelped").value) || 0;
+    let hours = parseInt(document.getElementById("helperHours").value) || 0;
+    
+    if(!name || !village) {
+        alert("Please enter helper Name and Village!");
+        return;
+    }
+    
+    let table = document.getElementById("helperTable");
+    let count = table.rows.length + 1;
+    let helperId = "LH" + String(count).padStart(3, '0');
+    
+    let row = `
+        <tr>
+            <td>${helperId}</td>
+            <td>${name}</td>
+            <td>${village}</td>
+            <td>${work}</td>
+            <td>${helped}</td>
+            <td>${hours}</td>
+        </tr>
+    `;
+    table.innerHTML += row;
+    
+    // Clear Form
+    document.getElementById("helperName").value = "";
+    document.getElementById("helperPhone").value = "";
+    document.getElementById("helperVillage").value = "";
+    document.getElementById("helperWork").selectedIndex = 0;
+    document.getElementById("peopleHelped").value = 0;
+    document.getElementById("helperHours").value = 0;
+    document.getElementById("remarks").value = "";
+}
+
+function addVictim() {
+    let name = document.getElementById("victimName").value.trim() || "Unknown";
+    let location = document.getElementById("victimLocation").value.trim();
+    let severity = document.getElementById("victimSeverity").value;
+    let status = document.getElementById("victimStatus").value;
+    let phone = document.getElementById("victimPhone").value.trim() || "N/A";
+    
+    if(!location) {
+        alert("Please enter a location!");
+        return;
+    }
+    
+    let table = document.getElementById("victimTable");
+    let count = table.rows.length + 1;
+    let vicId = "VIC" + String(count).padStart(3, '0');
+    
+    let severityBadge = severity.includes("High") ? '<span class="badge bg-danger">High</span>' :
+                       (severity.includes("Medium") ? '<span class="badge bg-warning text-dark">Medium</span>' : 
+                                                      '<span class="badge bg-info text-dark">Low</span>');
+                                                      
+    let statusBadge = status === "Trapped" ? '<span class="badge bg-danger">Trapped</span>' :
+                     (status === "Assigned" ? '<span class="badge bg-warning text-dark">Assigned</span>' :
+                     (status === "Rescued" ? '<span class="badge bg-success">Rescued</span>' : 
+                                            '<span class="badge bg-info text-dark">Hospitalized</span>'));
+    
+    let actionHtml = status === "Rescued" ? '<span class="text-success">✔ Rescued</span>' : 
+                     `<button class="btn btn-sm btn-outline-success" onclick="markRescued('${vicId}')">Mark Rescued</button>`;
+                     
+    let row = `
+        <tr id="row-${vicId}">
+            <td>${vicId}</td>
+            <td>${name}</td>
+            <td>${location}</td>
+            <td>${severityBadge}</td>
+            <td class="status-cell">${statusBadge}</td>
+            <td>${phone}</td>
+            <td class="action-cell">${actionHtml}</td>
+        </tr>
+    `;
+    table.innerHTML += row;
+    
+    // Clear form
+    document.getElementById("victimName").value = "";
+    document.getElementById("victimLocation").value = "";
+    document.getElementById("victimPhone").value = "";
+}
+
+function markRescued(vicId) {
+    let row = document.getElementById(`row-${vicId}`);
+    if (row) {
+        row.querySelector(".status-cell").innerHTML = '<span class="badge bg-success">Rescued</span>';
+        row.querySelector(".action-cell").innerHTML = '<span class="text-success">✔ Rescued</span>';
+    }
+}
+
+function addCompany(){
+    let company = document.getElementById("companyName").value.trim();
+    let donation = parseFloat(document.getElementById("donation").value) || 0;
+    let purpose = document.getElementById("purpose").value;
+    let used = parseFloat(document.getElementById("usedAmount").value) || 0;
+    
+    if (!company) {
+        alert("Please enter Company Name!");
+        return;
+    }
+
+    let remaining = donation - used;
+
+    let row = `
+        <tr>
+            <td>${company}</td>
+            <td>₹${donation.toLocaleString()}</td>
+            <td>${purpose}</td>
+            <td>₹${used.toLocaleString()}</td>
+            <td>₹${remaining.toLocaleString()}</td>
+        </tr>
+    `;
+
+    document.getElementById("companyTable").innerHTML += row;
+
+    // Clear Form
+    document.getElementById("companyName").value = "";
+    document.getElementById("donation").value = "";
+    document.getElementById("usedAmount").value = "";
+    document.getElementById("companyRemarks").value = "";
+}
+
+function generateMockReport(format) {
+    alert("Generating " + format + " report... The download will begin in a moment.");
+}
+
+</script>
+
+</body>
+
+</html>
